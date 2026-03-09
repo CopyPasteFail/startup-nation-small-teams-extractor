@@ -1,0 +1,29 @@
+# Local environments
+.venv/
+venv/
+env/
+
+# Python build and cache artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Browser/session state can contain cookies and login data
+.browser-profile/
+storage_state*.json
+*.storage_state.json
+
+# Runtime outputs
+logs/
+output/
+
+# Local input exports/data snapshots
+Companies List *.csv
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

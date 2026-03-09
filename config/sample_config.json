@@ -1,0 +1,17 @@
+{
+  "company_name_column": "Name",
+  "company_url_column": "Finder URL",
+  "output_csv": "output/results.csv",
+  "log_dir": "logs",
+  "retry_statuses": "page_error,ambiguous_match",
+  "headless": false,
+  "timeout_ms": 45000,
+  "delay_ms": 500,
+  "channel": "chrome",
+  "storage_state": "",
+  "user_data_dir": "",
+  "manual_login": false,
+  "manual_login_url": "https://finder.startupnationcentral.org/",
+  "manual_login_timeout_seconds": 60
+}
+

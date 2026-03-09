@@ -1,0 +1,32 @@
+#!/bin/sh
+set -eu
+
+repo_root=$(git rev-parse --show-toplevel)
+cd "$repo_root"
+
+if [ -x "./.venv/Scripts/python.exe" ]; then
+  PYTHON="./.venv/Scripts/python.exe"
+elif [ -x "./.venv/bin/python" ]; then
+  PYTHON="./.venv/bin/python"
+else
+  PYTHON="python"
+fi
+
+echo "Running ruff..."
+"$PYTHON" -m ruff check src scripts
+
+echo "Running pyright..."
+"$PYTHON" -m pyright
+
+if ! command -v detect-secrets-hook >/dev/null 2>&1; then
+  echo "detect-secrets-hook is not installed or not on PATH. Install detect-secrets before pushing." >&2
+  exit 1
+fi
+
+if [ ! -f ".secrets.baseline" ]; then
+  echo "Missing .secrets.baseline. Generate it with detect-secrets scan before pushing." >&2
+  exit 1
+fi
+
+echo "Running detect-secrets..."
+git ls-files -z | xargs -0 detect-secrets-hook --baseline .secrets.baseline

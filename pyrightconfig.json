@@ -1,0 +1,13 @@
+{
+  "include": ["src", "scripts"],
+  "exclude": [
+    ".browser-profile",
+    ".venv",
+    "logs",
+    "output",
+    "src/**/*.egg-info",
+    "**/__pycache__"
+  ],
+  "extraPaths": ["src"],
+  "reportMissingTypeStubs": false
+}

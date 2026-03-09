@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "snf-linkedin-extractor"
+version = "0.1.0"
+description = "Local Startup Nation Finder leadership LinkedIn extraction tool"
+requires-python = ">=3.10"
+dependencies = [
+  "playwright>=1.53.0,<2.0.0",
+]
+
+[project.scripts]
+snf-extract = "snf_extractor.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
