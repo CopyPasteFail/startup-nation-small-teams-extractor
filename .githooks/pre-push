@@ -12,14 +12,27 @@ else
   PYTHON="python"
 fi
 
+if [ -x "./.venv/Scripts/detect-secrets-hook.exe" ]; then
+  DETECT_SECRETS_HOOK="./.venv/Scripts/detect-secrets-hook.exe"
+elif [ -x "./.venv/bin/detect-secrets-hook" ]; then
+  DETECT_SECRETS_HOOK="./.venv/bin/detect-secrets-hook"
+else
+  DETECT_SECRETS_HOOK="detect-secrets-hook"
+fi
+
 echo "Running ruff..."
 "$PYTHON" -m ruff check src scripts
 
 echo "Running pyright..."
 "$PYTHON" -m pyright
 
-if ! command -v detect-secrets-hook >/dev/null 2>&1; then
-  echo "detect-secrets-hook is not installed or not on PATH. Install detect-secrets before pushing." >&2
+if [ "$DETECT_SECRETS_HOOK" = "detect-secrets-hook" ]; then
+  if ! command -v detect-secrets-hook >/dev/null 2>&1; then
+    echo "detect-secrets-hook is not installed or not on PATH. Install detect-secrets before pushing." >&2
+    exit 1
+  fi
+elif [ ! -x "$DETECT_SECRETS_HOOK" ]; then
+  echo "detect-secrets-hook is not available in the local venv. Install detect-secrets before pushing." >&2
   exit 1
 fi
 
@@ -29,4 +42,4 @@ if [ ! -f ".secrets.baseline" ]; then
 fi
 
 echo "Running detect-secrets..."
-git ls-files -z | xargs -0 detect-secrets-hook --baseline .secrets.baseline
+git ls-files -z | xargs -0 "$DETECT_SECRETS_HOOK" --baseline .secrets.baseline
