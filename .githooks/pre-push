@@ -17,7 +17,7 @@ if [ -x "./.venv/Scripts/detect-secrets-hook.exe" ]; then
 elif [ -x "./.venv/bin/detect-secrets-hook" ]; then
   DETECT_SECRETS_HOOK="./.venv/bin/detect-secrets-hook"
 else
-  DETECT_SECRETS_HOOK="detect-secrets-hook"
+  DETECT_SECRETS_HOOK="detect-secrets-hook" # pragma: allowlist secret
 fi
 
 echo "Running ruff..."
