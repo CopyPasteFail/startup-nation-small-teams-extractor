@@ -59,7 +59,7 @@ Output columns:
 
 Example retry only failed pages:
 ```powershell
-snf-extract --input-csv "D:\OneDrive\Desktop\Companies List 2026-03-09 1773054293167.csv" --retry-statuses "page_error,ambiguous_match"
+snf-extract --input-csv "D:\temp\Companies List 2026-03-09 2073054293167.csv" --retry-statuses "page_error,ambiguous_match"
 ```
 
 ## Authentication (safe local options)
@@ -72,7 +72,7 @@ Use one of these approaches:
 - Pass your Chromium/Chrome user data dir to reuse existing login state.
 - Example:
 ```powershell
-snf-extract --input-csv "D:\OneDrive\Desktop\Companies List 2026-03-09 1773054293167.csv" --user-data-dir "C:\Users\<you>\AppData\Local\Google\Chrome\User Data" --channel chrome
+snf-extract --input-csv "D:\temp\Companies List 2026-03-09 2073054293167.csv" --user-data-dir "C:\Users\<you>\AppData\Local\Google\Chrome\User Data" --channel chrome
 ```
 - Close regular Chrome before running to avoid profile lock issues.
 
@@ -84,7 +84,6 @@ snf-extract --input-csv "D:\OneDrive\Desktop\Companies List 2026-03-09 177305429
 From project directory:
 
 ```powershell
-cd "C:\Users\omerb\Documents\New project"
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
@@ -98,25 +97,25 @@ pip install -e .
 Basic run (uses auto-detected columns):
 
 ```powershell
-snf-extract --input-csv "D:\OneDrive\Desktop\Companies List 2026-03-09 1773054293167.csv"
+snf-extract --input-csv "D:\temp\Companies List 2026-03-09 2073054293167.csv"
 ```
 
 Run with explicit columns and visible browser:
 
 ```powershell
-snf-extract --input-csv "D:\OneDrive\Desktop\Companies List 2026-03-09 1773054293167.csv" --company-name-column "Name" --company-url-column "Finder URL" --channel chrome
+snf-extract --input-csv "D:\temp\Companies List 2026-03-09 2073054293167.csv" --company-name-column "Name" --company-url-column "Finder URL" --channel chrome
 ```
 
 Run headless:
 
 ```powershell
-snf-extract --input-csv "D:\OneDrive\Desktop\Companies List 2026-03-09 1773054293167.csv" --headless
+snf-extract --input-csv "D:\temp\Companies List 2026-03-09 2073054293167.csv" --headless
 ```
 
 Custom output/log and retry policy:
 
 ```powershell
-snf-extract --input-csv "D:\OneDrive\Desktop\Companies List 2026-03-09 1773054293167.csv" --output-csv "output\results.csv" --log-dir "logs" --retry-statuses "page_error,ambiguous_match,no_linkedin_visible"
+snf-extract --input-csv "D:\temp\Companies List 2026-03-09 2073054293167.csv" --output-csv "output\results.csv" --log-dir "logs" --retry-statuses "page_error,ambiguous_match,no_linkedin_visible"
 ```
 
 ## Validation command
